@@ -1,0 +1,27 @@
+# Core Framework & Chain Management
+langchain
+langchain-core
+langchain-community
+
+# Mistral AI Integration (LLM)
+langchain-mistralai
+mistralai
+
+# Hugging Face Embeddings
+langchain-huggingface
+sentence-transformers
+transformers
+
+# Vector Databases & Search (choose/use as needed)
+chromadb
+faiss-cpu
+
+# Document Loaders & Processing
+pypdf
+pdfplumber
+docx2txt
+tiktoken
+
+# Environment & UI
+python-dotenv
+streamlit
