@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Reading Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Literata:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wood-dark:#2B1D14;
+    --wood-mid:#5A3B23;
+    --wood-warm:#7A4E2C;
+    --parchment:#F4E4C1;
+    --parchment-dim:#E8D3A3;
+    --brass:#C89B3C;
+    --brass-bright:#E8B94A;
+    --amber:#E8703A;
+    --ink:#2B1D14;
+    --leaf:#3A5A40;
+    --leaf-bright:#4F7A56;
+    --shadow: rgba(0,0,0,.35);
+    font-size: 16px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Literata', Georgia, serif;
+    color: var(--parchment);
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(232,185,74,.10), transparent 45%),
+      radial-gradient(ellipse at 80% 100%, rgba(58,90,64,.12), transparent 50%),
+      repeating-linear-gradient(90deg, var(--wood-dark) 0px, var(--wood-mid) 2px, var(--wood-dark) 90px),
+      var(--wood-dark);
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Baloo 2', system-ui, sans-serif;
+  }
+
+  /* ---------- floating dust motes ---------- */
+  .motes{ position:fixed; inset:0; pointer-events:none; z-index:1; }
+  .mote{
+    position:absolute; width:5px; height:5px; border-radius:50%;
+    background: radial-gradient(circle, rgba(232,185,74,.9), rgba(232,185,74,0) 70%);
+    animation: drift linear infinite;
+    opacity:.55;
+  }
+  @keyframes drift{
+    0%{ transform: translateY(0) translateX(0); opacity:0; }
+    10%{ opacity:.6; }
+    90%{ opacity:.4; }
+    100%{ transform: translateY(-110vh) translateX(30px); opacity:0; }
+  }
+
+  /* ---------- shell ---------- */
+  .wrap{ position:relative; z-index:2; max-width:1180px; margin:0 auto; padding: 28px 24px 80px; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    display:flex; align-items:center; gap:36px;
+    padding: 34px 8px 14px;
+    flex-wrap:wrap;
+  }
+  .lamp{
+    position:relative; width:96px; height:96px; flex:none;
+  }
+  .lamp svg{ width:100%; height:100%; display:block; filter: drop-shadow(0 0 18px rgba(232,112,58,.55)); }
+  .lamp .glow{
+    position:absolute; top:8px; left:50%; transform:translateX(-50%);
+    width:160px; height:160px; border-radius:50%;
+    background: radial-gradient(circle, rgba(232,112,58,.35), transparent 65%);
+    animation: flicker 3.2s ease-in-out infinite;
+    z-index:-1;
+  }
+  @keyframes flicker{
+    0%,100%{ opacity:.75; transform:translateX(-50%) scale(1); }
+    45%{ opacity:.95; transform:translateX(-50%) scale(1.06); }
+    60%{ opacity:.65; transform:translateX(-50%) scale(0.97); }
+  }
+
+  .hero-text h1{
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    margin:0 0 6px;
+    color: var(--brass-bright);
+    letter-spacing:.3px;
+    text-shadow: 0 2px 0 rgba(0,0,0,.4);
+  }
+  .hero-text p{
+    margin:0; max-width:520px; color: var(--parchment-dim);
+    font-size:1.05rem; line-height:1.5;
+  }
+
+  /* ---------- owl mascot ---------- */
+  .owl-perch{
+    margin-left:auto; display:flex; flex-direction:column; align-items:center; gap:6px;
+    flex:none;
+  }
+  .owl{ width:92px; height:92px; animation: bob 4.5s ease-in-out infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0) rotate(0deg);} 50%{ transform:translateY(-6px) rotate(-2deg);} }
+  .owl .lid{ animation: blink 5s infinite; transform-origin: center; }
+  @keyframes blink{ 0%,92%,100%{ transform:scaleY(0.02); } 95%{ transform:scaleY(1);} }
+  .owl-bubble{
+    font-family:'Baloo 2', sans-serif; font-size:.8rem; color: var(--wood-dark);
+    background: var(--parchment); border-radius: 12px; padding: 5px 11px;
+    box-shadow: 0 3px 0 rgba(0,0,0,.25);
+    position:relative; white-space:nowrap;
+  }
+  .owl-bubble::after{
+    content:""; position:absolute; top:-6px; left:50%; transform:translateX(-50%);
+    border-width:0 6px 7px 6px; border-style:solid;
+    border-color: transparent transparent var(--parchment) transparent;
+  }
+
+  /* ---------- shelf divider ---------- */
+  .shelf-line{
+    height:14px; margin: 22px 0 34px;
+    background: linear-gradient(var(--wood-warm), var(--wood-mid));
+    border-radius: 3px;
+    box-shadow: 0 6px 10px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.08);
+    position:relative;
+  }
+  .shelf-books{
+    position:absolute; left:0; right:0; bottom:100%;
+    display:flex; align-items:flex-end; gap:3px; padding-left: 18px;
+    height: 46px;
+  }
+  .shelf-books i{
+    display:block; width:12px; border-radius: 2px 2px 0 0;
+    box-shadow: inset -2px 0 0 rgba(0,0,0,.18);
+    animation: sway 6s ease-in-out infinite;
+  }
+  @keyframes sway{ 0%,100%{ transform:rotate(0deg);} 50%{ transform:rotate(1deg);} }
+
+  /* ---------- main grid: open book ---------- */
+  .book{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    background: linear-gradient(180deg, #4a2e18, #2f1c0f);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 22px 45px var(--shadow), 0 0 0 6px rgba(0,0,0,.25) inset;
+    position:relative;
+  }
+  .book::before{
+    content:""; position:absolute; left:50%; top:10px; bottom:10px; width:16px;
+    transform:translateX(-50%);
+    background: linear-gradient(90deg, rgba(0,0,0,.35), transparent 40%, transparent 60%, rgba(0,0,0,.35));
+    pointer-events:none; z-index:3;
+  }
+  @media (max-width: 860px){
+    .book{ grid-template-columns: 1fr; }
+    .book::before{ display:none; }
+  }
+
+  .page{
+    background: var(--parchment);
+    background-image: radial-gradient(circle at 90% 10%, rgba(0,0,0,.03), transparent 40%);
+    border-radius: 8px;
+    padding: 26px 26px 22px;
+    color: var(--ink);
+    min-height: 520px;
+    display:flex; flex-direction:column;
+    position:relative;
+    overflow:hidden;
+  }
+  .page h2{
+    margin:0 0 4px; font-size:1.2rem; color: var(--wood-dark);
+    display:flex; align-items:center; gap:8px;
+  }
+  .page .sub{ margin:0 0 18px; font-size:.85rem; color:#6b5738; }
+
+  /* ---- left page: upload ---- */
+  .dropzone{
+    flex:1;
+    border: 2.5px dashed #b99a58;
+    border-radius: 10px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; padding: 24px; text-align:center; cursor:pointer;
+    transition: transform .15s ease, border-color .2s ease, background .2s ease;
+    background: rgba(255,255,255,.15);
+  }
+  .dropzone:hover{ transform: translateY(-2px); border-color: var(--amber); }
+  .dropzone.drag{ border-color: var(--leaf); background: rgba(58,90,64,.08); transform: scale(1.01); }
+  .dropzone svg{ width:64px; height:64px; }
+  .dropzone .cta{ font-family:'Baloo 2'; font-weight:700; font-size:1.05rem; color: var(--wood-dark); }
+  .dropzone .hint{ font-size:.82rem; color:#7a6a48; }
+  input[type=file]{ display:none; }
+
+  .book-badge{
+    margin-top: 14px; padding: 12px 14px; border-radius:8px;
+    background: rgba(58,90,64,.12); border:1px solid rgba(58,90,64,.35);
+    display:none; align-items:center; gap:10px; font-size:.9rem;
+  }
+  .book-badge.show{ display:flex; animation: pop .35s ease; }
+  @keyframes pop{ from{ transform:scale(.9); opacity:0;} to{ transform:scale(1); opacity:1;} }
+  .book-badge .dot{ width:10px; height:10px; border-radius:50%; background: var(--leaf); box-shadow:0 0 8px var(--leaf-bright); flex:none; }
+
+  .stack{ display:flex; gap:4px; margin-top:16px; height:34px; align-items:flex-end; }
+  .stack i{ width:16px; border-radius:2px 2px 0 0; opacity:.9; }
+
+  /* ---- right page: chat ---- */
+  .chat-log{
+    flex:1; overflow-y:auto; padding-right:4px; margin-bottom: 14px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .chat-log::-webkit-scrollbar{ width:8px; }
+  .chat-log::-webkit-scrollbar-thumb{ background: #c9b788; border-radius:4px; }
+
+  .msg{ max-width: 92%; }
+  .msg.q{ align-self:flex-end; text-align:right; }
+  .msg.a{ align-self:flex-start; }
+
+  .msg .label{ font-family:'Baloo 2'; font-size:.72rem; letter-spacing:.02em; color:#8a7550; margin-bottom:3px; }
+  .msg.q .bubble{
+    background: var(--wood-warm); color: var(--parchment);
+    border-radius: 12px 12px 2px 12px; padding: 10px 14px; font-size:.95rem; display:inline-block; text-align:left;
+  }
+  .msg.a .bubble{
+    background: #fffaf0; border:1px solid #e6d6a8; border-left:3px solid var(--leaf);
+    border-radius: 2px 12px 12px 12px; padding: 12px 14px; font-size:.95rem; line-height:1.55;
+  }
+  .msg .sources{ margin-top:5px; font-size:.72rem; color:#8a7550; }
+
+  .thinking{ display:flex; align-items:center; gap:8px; font-size:.85rem; color:#8a7550; }
+  .thinking .quill{ width:20px; height:20px; animation: write 1s ease-in-out infinite; }
+  @keyframes write{ 0%,100%{ transform: rotate(-8deg) translateY(0);} 50%{ transform: rotate(8deg) translateY(-2px);} }
+
+  .composer{ display:flex; gap:8px; }
+  .composer input{
+    flex:1; border:1px solid #c9b788; background:#fffaf0; border-radius:9px;
+    padding: 12px 14px; font-family:'Literata'; font-size:.95rem; color: var(--ink);
+  }
+  .composer input:focus{ outline:2px solid var(--leaf); outline-offset:1px; }
+  .composer button{
+    font-family:'Baloo 2'; font-weight:700; border:none; border-radius:9px;
+    background: var(--leaf); color:#fff; padding: 0 20px; cursor:pointer;
+    transition: transform .12s ease, background .2s ease;
+  }
+  .composer button:hover{ background: var(--leaf-bright); transform: translateY(-1px); }
+  .composer button:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
+
+  .empty-state{
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    color:#8a7550; text-align:center; gap:8px; font-size:.9rem;
+  }
+
+  footer{ text-align:center; margin-top: 26px; font-size:.78rem; color:#a08a5c; }
+  footer code{ background: rgba(0,0,0,.25); padding:1px 6px; border-radius:4px; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="motes" id="motes"></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="lamp">
+      <div class="glow"></div>
+      <svg viewBox="0 0 100 100">
+        <path d="M50 8 L78 40 L22 40 Z" fill="#E8703A"/>
+        <rect x="46" y="40" width="8" height="30" fill="#8a5a2f"/>
+        <ellipse cx="50" cy="72" rx="20" ry="6" fill="#5A3B23"/>
+        <ellipse cx="50" cy="26" rx="6" ry="3" fill="#ffd9a0" opacity=".8"/>
+      </svg>
+    </div>
+    <div class="hero-text">
+      <h1>The Reading Room</h1>
+      <p>Bring a document to the desk and it joins the shelf. Ask it anything — the answers come only from what you've placed there.</p>
+    </div>
+    <div class="owl-perch">
+      <svg class="owl" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="58" rx="34" ry="36" fill="#6B4226"/>
+        <ellipse cx="50" cy="60" rx="22" ry="26" fill="#C89B3C"/>
+        <circle cx="36" cy="46" r="14" fill="#F4E4C1"/>
+        <circle cx="64" cy="46" r="14" fill="#F4E4C1"/>
+        <g>
+          <circle cx="36" cy="47" r="7" fill="#2B1D14"/>
+          <circle cx="64" cy="47" r="7" fill="#2B1D14"/>
+          <rect class="lid" x="28" y="40" width="16" height="14" fill="#6B4226"/>
+          <rect class="lid" x="56" y="40" width="16" height="14" fill="#6B4226"/>
+        </g>
+        <path d="M50 52 L44 62 L56 62 Z" fill="#E8703A"/>
+        <path d="M14 40 Q4 20 26 24 Z" fill="#6B4226"/>
+        <path d="M86 40 Q96 20 74 24 Z" fill="#6B4226"/>
+        <path d="M30 84 Q50 96 70 84 L64 74 Q50 80 36 74 Z" fill="#3A5A40"/>
+      </svg>
+      <div class="owl-bubble" id="owlLine">ready when you are</div>
+    </div>
+  </div>
+
+  <div class="shelf-line">
+    <div class="shelf-books" id="shelfBooks"></div>
+  </div>
+
+  <div class="book">
+    <!-- LEFT PAGE: upload -->
+    <div class="page">
+      <h2>📖 The Desk</h2>
+      <p class="sub">Place a document here to shelve it</p>
+
+      <div class="dropzone" id="dropzone">
+        <svg viewBox="0 0 64 64" fill="none">
+          <path d="M32 6 L54 18 L54 46 L32 58 L10 46 L10 18 Z" stroke="#7a5a2f" stroke-width="2.5" fill="#f4e4c1"/>
+          <path d="M32 6 V30 M10 18 L32 30 L54 18" stroke="#7a5a2f" stroke-width="2.5"/>
+          <path d="M26 36 L38 36 M26 42 L38 42" stroke="#b99a58" stroke-width="2"/>
+        </svg>
+        <div class="cta">Drop a PDF, TXT, or MD here</div>
+        <div class="hint">or click to browse — one book on the desk at a time</div>
+        <input type="file" id="fileInput" accept=".pdf,.txt,.md" />
+      </div>
+
+      <div class="book-badge" id="bookBadge">
+        <div class="dot"></div>
+        <div>
+          <div style="font-family:'Baloo 2'; font-weight:600;" id="bookName">—</div>
+          <div style="font-size:.78rem; color:#5f6f5b;" id="bookMeta">—</div>
+        </div>
+      </div>
+
+      <div class="stack" id="stack"></div>
+    </div>
+
+    <!-- RIGHT PAGE: chat -->
+    <div class="page">
+      <h2>💬 The Reading</h2>
+      <p class="sub">Questions answered strictly from the shelved document</p>
+
+      <div class="chat-log" id="chatLog">
+        <div class="empty-state" id="emptyState">
+          <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="26" stroke="#c9b788" stroke-width="2.5"/>
+            <path d="M22 30 h20 M22 38 h14" stroke="#c9b788" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div>Shelve a document first, then ask away.</div>
+        </div>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <input type="text" id="questionInput" placeholder="Ask the book something…" disabled />
+        <button type="submit" id="askBtn" disabled>Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    Talking to the API at <code id="apiBaseLabel"></code> — change <code>API_BASE</code> at the top of the script if your server runs elsewhere.
+  </footer>
+</div>
+
+<script>
+/* ---------------- config ---------------- */
+const API_BASE = "http://localhost:8000";
+document.getElementById('apiBaseLabel').textContent = API_BASE;
+
+/* ---------------- ambience: dust motes ---------------- */
+const motesEl = document.getElementById('motes');
+for(let i=0;i<24;i++){
+  const m = document.createElement('div');
+  m.className='mote';
+  m.style.left = Math.random()*100+'vw';
+  m.style.bottom = (Math.random()*10)+'vh';
+  m.style.animationDuration = (10+Math.random()*14)+'s';
+  m.style.animationDelay = (Math.random()*10)+'s';
+  motesEl.appendChild(m);
+}
+
+/* decorative spines on the shelf divider and the "stack" under the badge */
+const spineColors = ['#C89B3C','#3A5A40','#8a3b2f','#5A3B23','#7a4e2c','#4f7a56','#b99a58'];
+function makeSpines(container, count, h){
+  for(let i=0;i<count;i++){
+    const s = document.createElement('i');
+    s.style.background = spineColors[i % spineColors.length];
+    s.style.height = (h - Math.random()*10)+'px';
+    s.style.animationDelay = (Math.random()*4)+'s';
+    container.appendChild(s);
+  }
+}
+makeSpines(document.getElementById('shelfBooks'), 26, 44);
+
+/* ---------------- owl lines ---------------- */
+const owlLine = document.getElementById('owlLine');
+const idleLines = ["ready when you are","*ruffles feathers*","the shelf is listening"];
+let idleTimer = setInterval(()=>{
+  owlLine.textContent = idleLines[Math.floor(Math.random()*idleLines.length)];
+}, 6000);
+function owlSay(text, ms){
+  clearInterval(idleTimer);
+  owlLine.textContent = text;
+  if(ms){
+    setTimeout(()=>{
+      idleTimer = setInterval(()=>{
+        owlLine.textContent = idleLines[Math.floor(Math.random()*idleLines.length)];
+      }, 6000);
+    }, ms);
+  }
+}
+
+/* ---------------- upload flow ---------------- */
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+const bookBadge = document.getElementById('bookBadge');
+const bookName = document.getElementById('bookName');
+const bookMeta = document.getElementById('bookMeta');
+const stack = document.getElementById('stack');
+const questionInput = document.getElementById('questionInput');
+const askBtn = document.getElementById('askBtn');
+
+dropzone.addEventListener('click', ()=> fileInput.click());
+['dragenter','dragover'].forEach(evt=>
+  dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.add('drag'); })
+);
+['dragleave','drop'].forEach(evt=>
+  dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.remove('drag'); })
+);
+dropzone.addEventListener('drop', e=>{
+  const f = e.dataTransfer.files[0];
+  if(f) handleUpload(f);
+});
+fileInput.addEventListener('change', e=>{
+  const f = e.target.files[0];
+  if(f) handleUpload(f);
+});
+
+async function handleUpload(file){
+  owlSay("ooh, a new book…");
+  dropzone.querySelector('.cta').textContent = "Shelving “" + file.name + "”…";
+  const formData = new FormData();
+  formData.append('file', file);
+
+  try{
+    const res = await fetch(API_BASE + '/upload', { method:'POST', body: formData });
+    if(!res.ok){
+      const err = await res.json().catch(()=>({detail:'Something went wrong.'}));
+      throw new Error(err.detail || 'Upload failed');
+    }
+    const data = await res.json();
+
+    bookName.textContent = data.filename;
+    bookMeta.textContent = data.chunks + " passages catalogued";
+    bookBadge.classList.add('show');
+    stack.innerHTML = '';
+    makeSpines(stack, Math.min(12, Math.max(4, Math.round(data.chunks/6))), 34);
+
+    questionInput.disabled = false;
+    askBtn.disabled = false;
+    dropzone.querySelector('.cta').textContent = "Drop another book to replace this one";
+
+    document.getElementById('emptyState').remove();
+    owlSay("shelved! ask away.", 4000);
+  }catch(err){
+    dropzone.querySelector('.cta').textContent = "Drop a PDF, TXT, or MD here";
+    owlSay("hmm, that didn't work", 4000);
+    addSystemNote("Couldn't shelve that document: " + err.message + " (Is the API running at " + API_BASE + "?)");
+  }
+}
+
+/* ---------------- chat flow ---------------- */
+const chatLog = document.getElementById('chatLog');
+const composer = document.getElementById('composer');
+
+function addSystemNote(text){
+  const div = document.createElement('div');
+  div.className = 'msg a';
+  div.innerHTML = '<div class="label">THE LIBRARIAN</div><div class="bubble">'+escapeHtml(text)+'</div>';
+  chatLog.appendChild(div);
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+function escapeHtml(s){
+  const d = document.createElement('div'); d.textContent = s; return d.innerHTML;
+}
+
+composer.addEventListener('submit', async e=>{
+  e.preventDefault();
+  const q = questionInput.value.trim();
+  if(!q) return;
+  questionInput.value = '';
+  askBtn.disabled = true;
+
+  const qDiv = document.createElement('div');
+  qDiv.className = 'msg q';
+  qDiv.innerHTML = '<div class="label">YOU</div><div class="bubble">'+escapeHtml(q)+'</div>';
+  chatLog.appendChild(qDiv);
+
+  const thinking = document.createElement('div');
+  thinking.className = 'thinking';
+  thinking.innerHTML = '<svg class="quill" viewBox="0 0 24 24"><path d="M20 2 L4 18 L2 22 L6 20 L22 4 Z" fill="#C89B3C"/></svg> turning pages…';
+  chatLog.appendChild(thinking);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  owlSay("let me check…");
+
+  try{
+    const res = await fetch(API_BASE + '/ask', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({question:q})
+    });
+    if(!res.ok){
+      const err = await res.json().catch(()=>({detail:'Something went wrong.'}));
+      throw new Error(err.detail || 'Request failed');
+    }
+    const data = await res.json();
+    thinking.remove();
+
+    const aDiv = document.createElement('div');
+    aDiv.className = 'msg a';
+    aDiv.innerHTML = '<div class="label">THE LIBRARIAN</div><div class="bubble"></div>' +
+      (data.sources && data.sources.length ? '<div class="sources">from page(s): '+data.sources.join(', ')+'</div>' : '');
+    chatLog.appendChild(aDiv);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    typeInto(aDiv.querySelector('.bubble'), data.answer);
+    owlSay("found it in the pages", 4000);
+  }catch(err){
+    thinking.remove();
+    addSystemNote("Couldn't reach the shelf: " + err.message);
+    owlSay("the shelf went quiet", 4000);
+  }finally{
+    askBtn.disabled = false;
+  }
+});
+
+function typeInto(el, text){
+  let i = 0;
+  const speed = Math.max(4, Math.min(14, 800/text.length));
+  const step = ()=>{
+    el.textContent = text.slice(0, i);
+    i += 2;
+    chatLog.scrollTop = chatLog.scrollHeight;
+    if(i <= text.length) requestAnimationFrame(()=> setTimeout(step, speed));
+  };
+  step();
+}
+</script>
+</body>
+</html>
