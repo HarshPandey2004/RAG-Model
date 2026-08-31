@@ -34,7 +34,7 @@ prompt = ChatPromptTemplate.from_messages(
 Use ONLY the provided context to answer the question.
 
 If the answer is not present in the context,
-say: "I could not find the answer in the document."
+say: "I could not find the answer in the document. You question might be out of context"
 """
         ),
         (
