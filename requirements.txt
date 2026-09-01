@@ -25,3 +25,6 @@ tiktoken
 # Environment & UI
 python-dotenv
 streamlit
+fastapi
+uvicorn
+python-multipart
