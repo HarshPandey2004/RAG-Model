@@ -23,8 +23,12 @@ docx2txt
 tiktoken
 
 # Environment & UI
-python-dotenv
-streamlit
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 fastapi
 uvicorn
 python-multipart
+python-dotenv
+mistralai
+chromadb
+pypdf
