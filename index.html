@@ -58,21 +58,21 @@
   }
 
   /* ---------- shell ---------- */
-  .wrap{ position:relative; z-index:2; max-width:1180px; margin:0 auto; padding: 28px 24px 80px; }
+  .wrap{ position:relative; z-index:2; max-width:1180px; margin:0 auto; padding: 16px 24px 40px; }
 
   /* ---------- hero ---------- */
   .hero{
-    display:flex; align-items:center; gap:36px;
-    padding: 34px 8px 14px;
+    display:flex; align-items:center; gap:20px;
+    padding: 14px 8px 8px;
     flex-wrap:wrap;
   }
   .lamp{
-    position:relative; width:96px; height:96px; flex:none;
+    position:relative; width:56px; height:56px; flex:none;
   }
   .lamp svg{ width:100%; height:100%; display:block; filter: drop-shadow(0 0 18px rgba(232,112,58,.55)); }
   .lamp .glow{
-    position:absolute; top:8px; left:50%; transform:translateX(-50%);
-    width:160px; height:160px; border-radius:50%;
+    position:absolute; top:4px; left:50%; transform:translateX(-50%);
+    width:100px; height:100px; border-radius:50%;
     background: radial-gradient(circle, rgba(232,112,58,.35), transparent 65%);
     animation: flicker 3.2s ease-in-out infinite;
     z-index:-1;
@@ -84,15 +84,15 @@
   }
 
   .hero-text h1{
-    font-size: clamp(2.1rem, 4vw, 3.1rem);
-    margin:0 0 6px;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    margin:0 0 2px;
     color: var(--brass-bright);
     letter-spacing:.3px;
     text-shadow: 0 2px 0 rgba(0,0,0,.4);
   }
   .hero-text p{
     margin:0; max-width:520px; color: var(--parchment-dim);
-    font-size:1.05rem; line-height:1.5;
+    font-size:.88rem; line-height:1.4;
   }
 
   /* ---------- owl mascot ---------- */
@@ -100,8 +100,14 @@
     margin-left:auto; display:flex; flex-direction:column; align-items:center; gap:6px;
     flex:none;
   }
-  .owl{ width:92px; height:92px; animation: bob 4.5s ease-in-out infinite; }
+  .owl{ width:58px; height:58px; animation: bob 4.5s ease-in-out infinite; }
   @keyframes bob{ 0%,100%{ transform:translateY(0) rotate(0deg);} 50%{ transform:translateY(-6px) rotate(-2deg);} }
+  .owl.excited{ animation: hop .5s ease-in-out 2; }
+  @keyframes hop{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    30%{ transform: translateY(-14px) rotate(4deg); }
+    60%{ transform: translateY(0) rotate(-4deg); }
+  }
   .owl .lid{ animation: blink 5s infinite; transform-origin: center; }
   @keyframes blink{ 0%,92%,100%{ transform:scaleY(0.02); } 95%{ transform:scaleY(1);} }
   .owl-bubble{
@@ -118,7 +124,7 @@
 
   /* ---------- shelf divider ---------- */
   .shelf-line{
-    height:14px; margin: 22px 0 34px;
+    height:12px; margin: 12px 0 18px;
     background: linear-gradient(var(--wood-warm), var(--wood-mid));
     border-radius: 3px;
     box-shadow: 0 6px 10px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.08);
@@ -127,7 +133,7 @@
   .shelf-books{
     position:absolute; left:0; right:0; bottom:100%;
     display:flex; align-items:flex-end; gap:3px; padding-left: 18px;
-    height: 46px;
+    height: 34px;
   }
   .shelf-books i{
     display:block; width:12px; border-radius: 2px 2px 0 0;
@@ -140,22 +146,16 @@
   .book{
     display:grid;
     grid-template-columns: 1fr 1fr;
-    gap: 3px;
+    align-items: start;
+    gap: 14px;
     background: linear-gradient(180deg, #4a2e18, #2f1c0f);
     border-radius: 14px;
     padding: 14px;
     box-shadow: 0 22px 45px var(--shadow), 0 0 0 6px rgba(0,0,0,.25) inset;
     position:relative;
   }
-  .book::before{
-    content:""; position:absolute; left:50%; top:10px; bottom:10px; width:16px;
-    transform:translateX(-50%);
-    background: linear-gradient(90deg, rgba(0,0,0,.35), transparent 40%, transparent 60%, rgba(0,0,0,.35));
-    pointer-events:none; z-index:3;
-  }
   @media (max-width: 860px){
     .book{ grid-template-columns: 1fr; }
-    .book::before{ display:none; }
   }
 
   .page{
@@ -164,16 +164,101 @@
     border-radius: 8px;
     padding: 26px 26px 22px;
     color: var(--ink);
-    min-height: 520px;
     display:flex; flex-direction:column;
     position:relative;
     overflow:hidden;
+    animation: pageIn .5s ease both;
   }
+  @keyframes pageIn{ from{ opacity:0; transform: translateY(8px);} to{ opacity:1; transform:translateY(0);} }
   .page h2{
     margin:0 0 4px; font-size:1.2rem; color: var(--wood-dark);
     display:flex; align-items:center; gap:8px;
   }
   .page .sub{ margin:0 0 18px; font-size:.85rem; color:#6b5738; }
+
+  .chat-head{
+    display:flex; align-items:baseline; flex-wrap:wrap;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .chat-head h2{ margin:0; white-space:nowrap; }
+  .chat-head .sub{ margin:0; }
+
+  /* left page: hugs its own content, collapsible */
+  .page-desk{ min-height: 300px; transition: min-height .4s ease; }
+  .page-desk.collapsed{ min-height: 0; padding-bottom: 18px; }
+
+  .page-head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    cursor:pointer; user-select:none; border-radius:6px; margin: -4px -4px 0; padding: 4px;
+    transition: background .2s ease;
+  }
+  .page-head:hover{ background: rgba(0,0,0,.04); }
+  .page-head:hover h2{ color: var(--amber); }
+  .chevron{
+    font-family:'Baloo 2'; font-size:1.05rem; color:#8a7550; flex:none;
+    transition: transform .35s ease;
+    display:inline-flex; width:22px; height:22px; align-items:center; justify-content:center;
+  }
+  .page-desk.collapsed .chevron{ transform: rotate(-90deg); }
+
+  .desk-body{
+    overflow:hidden;
+    max-height: 700px;
+    opacity: 1;
+    transition: max-height .45s ease, opacity .3s ease, margin-top .3s ease;
+    display:flex; flex-direction:column; flex:1;
+  }
+  .page-desk.collapsed .desk-body{ max-height:0; opacity:0; margin-top:0; }
+  .page-desk.collapsed .sub{ display:none; margin:0; }
+
+  .desk-collapsed-line{
+    display:none; align-items:center; gap:8px; margin-top:10px;
+    font-size:.88rem; color:#5f6f5b; cursor:pointer;
+  }
+  .page-desk.collapsed .desk-collapsed-line{ display:flex; }
+  .desk-collapsed-line .dot{
+    width:9px; height:9px; border-radius:50%; background: var(--leaf);
+    box-shadow:0 0 6px var(--leaf-bright); flex:none;
+  }
+  .desk-collapsed-line span.link{ color: var(--amber); text-decoration:underline; }
+
+  /* right page: fixed height, its own scrollbar, never grows with the conversation */
+  .page-chat{ height: min(78vh, 700px); transition: height .4s ease; }
+  .page-chat.turning{ animation: pageTurn .5s ease; }
+  @keyframes pageTurn{
+    0%{ transform: perspective(800px) rotateY(0deg); }
+    45%{ transform: perspective(800px) rotateY(-2.5deg); }
+    100%{ transform: perspective(800px) rotateY(0deg); }
+  }
+
+  /* ---------- desk minimized: whole panel hides, a small top-left tab replaces it ---------- */
+  .book.desk-minimized{ grid-template-columns: 1fr; }
+  .book.desk-minimized .page-desk{ display:none; }
+  .book.desk-minimized .page-chat{
+    grid-column: 1 / -1;
+    height: min(84vh, 800px);
+  }
+
+  .desk-tab{
+    display:none; align-items:center; gap:9px;
+    width:max-content; max-width:100%;
+    margin: 0 0 10px; padding: 8px 16px 8px 12px;
+    border-radius: 999px;
+    background: var(--parchment); color: var(--wood-dark);
+    box-shadow: 0 8px 18px rgba(0,0,0,.4);
+    cursor:pointer; border: 1px solid rgba(0,0,0,.06);
+    transition: transform .15s ease, box-shadow .15s ease;
+    animation: floatIn .35s ease;
+  }
+  .desk-tab.show{ display:flex; }
+  .desk-tab:hover{ transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.45); }
+  .desk-tab .icon{ font-size:1.05rem; }
+  .desk-tab .txt{ font-family:'Baloo 2'; font-size:.82rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width: 46vw; }
+  .desk-tab .chevron-tab{ font-size:.75rem; color:#8a7550; }
+  @keyframes floatIn{
+    from{ opacity:0; transform: translateY(-8px) scale(.95); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
 
   /* ---- left page: upload ---- */
   .dropzone{
@@ -187,7 +272,8 @@
   }
   .dropzone:hover{ transform: translateY(-2px); border-color: var(--amber); }
   .dropzone.drag{ border-color: var(--leaf); background: rgba(58,90,64,.08); transform: scale(1.01); }
-  .dropzone svg{ width:64px; height:64px; }
+  .dropzone svg{ width:64px; height:64px; animation: floatIcon 3s ease-in-out infinite; }
+  @keyframes floatIcon{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-5px);} }
   .dropzone .cta{ font-family:'Baloo 2'; font-weight:700; font-size:1.05rem; color: var(--wood-dark); }
   .dropzone .hint{ font-size:.82rem; color:#7a6a48; }
   input[type=file]{ display:none; }
@@ -197,22 +283,37 @@
     background: rgba(58,90,64,.12); border:1px solid rgba(58,90,64,.35);
     display:none; align-items:center; gap:10px; font-size:.9rem;
   }
-  .book-badge.show{ display:flex; animation: pop .35s ease; }
+  .book-badge.show{ display:flex; animation: pop .35s ease; position:relative; }
   @keyframes pop{ from{ transform:scale(.9); opacity:0;} to{ transform:scale(1); opacity:1;} }
-  .book-badge .dot{ width:10px; height:10px; border-radius:50%; background: var(--leaf); box-shadow:0 0 8px var(--leaf-bright); flex:none; }
+  .book-badge .dot{ width:10px; height:10px; border-radius:50%; background: var(--leaf); box-shadow:0 0 8px var(--leaf-bright); flex:none; animation: dotPulse 2s ease-in-out infinite; }
+  @keyframes dotPulse{ 0%,100%{ box-shadow:0 0 4px var(--leaf-bright);} 50%{ box-shadow:0 0 12px var(--leaf-bright);} }
+
+  .sparkle{
+    position:absolute; pointer-events:none; font-size: 14px; color: var(--brass);
+    animation: sparkleFly .8s ease-out forwards;
+  }
+  @keyframes sparkleFly{
+    0%{ transform: translate(0,0) scale(.4) rotate(0deg); opacity:1; }
+    100%{ transform: translate(var(--sx), var(--sy)) scale(1.1) rotate(90deg); opacity:0; }
+  }
 
   .stack{ display:flex; gap:4px; margin-top:16px; height:34px; align-items:flex-end; }
   .stack i{ width:16px; border-radius:2px 2px 0 0; opacity:.9; }
 
   /* ---- right page: chat ---- */
   .chat-log{
-    flex:1; overflow-y:auto; padding-right:4px; margin-bottom: 14px;
+    flex:1; min-height:0; overflow-y:auto; padding-right:4px;
     display:flex; flex-direction:column; gap:14px;
+    scroll-behavior:smooth;
   }
   .chat-log::-webkit-scrollbar{ width:8px; }
   .chat-log::-webkit-scrollbar-thumb{ background: #c9b788; border-radius:4px; }
 
-  .msg{ max-width: 92%; }
+  .msg{ max-width: 92%; animation: bubbleIn .35s ease both; }
+  @keyframes bubbleIn{
+    from{ opacity:0; transform: translateY(10px) scale(.98); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
   .msg.q{ align-self:flex-end; text-align:right; }
   .msg.a{ align-self:flex-start; }
 
@@ -227,23 +328,41 @@
   }
   .msg .sources{ margin-top:5px; font-size:.72rem; color:#8a7550; }
 
+  .answer-list{ margin:0; padding-left: 20px; display:flex; flex-direction:column; gap:7px; }
+  .answer-list li{
+    opacity:0; transform: translateX(-6px);
+    animation: liIn .4s ease forwards;
+  }
+  @keyframes liIn{ to{ opacity:1; transform:translateX(0); } }
+
   .thinking{ display:flex; align-items:center; gap:8px; font-size:.85rem; color:#8a7550; }
   .thinking .quill{ width:20px; height:20px; animation: write 1s ease-in-out infinite; }
   @keyframes write{ 0%,100%{ transform: rotate(-8deg) translateY(0);} 50%{ transform: rotate(8deg) translateY(-2px);} }
 
-  .composer{ display:flex; gap:8px; }
+  .composer{
+    display:flex; gap:10px;
+    margin-top: 14px;
+    background: linear-gradient(180deg, #4a2e18, #2f1c0f);
+    padding: 12px; border-radius: 12px;
+    box-shadow: 0 14px 30px var(--shadow), 0 0 0 4px rgba(0,0,0,.2) inset;
+  }
   .composer input{
     flex:1; border:1px solid #c9b788; background:#fffaf0; border-radius:9px;
-    padding: 12px 14px; font-family:'Literata'; font-size:.95rem; color: var(--ink);
+    padding: 14px 16px; font-family:'Literata'; font-size:1rem; color: var(--ink);
   }
   .composer input:focus{ outline:2px solid var(--leaf); outline-offset:1px; }
   .composer button{
     font-family:'Baloo 2'; font-weight:700; border:none; border-radius:9px;
-    background: var(--leaf); color:#fff; padding: 0 20px; cursor:pointer;
+    background: var(--leaf); color:#fff; padding: 0 26px; cursor:pointer; font-size:1rem;
     transition: transform .12s ease, background .2s ease;
   }
   .composer button:hover{ background: var(--leaf-bright); transform: translateY(-1px); }
   .composer button:disabled{ opacity:.5; cursor:not-allowed; transform:none; }
+
+  mark.hl{
+    background: linear-gradient(180deg, transparent 55%, rgba(200,155,60,.55) 55%);
+    color: inherit; padding: 0 1px; font-weight:600;
+  }
 
   .empty-state{
     flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -303,38 +422,56 @@
     <div class="shelf-books" id="shelfBooks"></div>
   </div>
 
+  <div class="desk-tab" id="deskTab" role="button" tabindex="0" aria-label="Reopen the desk">
+    <span class="icon">📖</span>
+    <span class="txt" id="deskTabText">Desk</span>
+    <span class="chevron-tab">▸ tap to reopen</span>
+  </div>
+
   <div class="book">
     <!-- LEFT PAGE: upload -->
-    <div class="page">
-      <h2>📖 The Desk</h2>
+    <div class="page page-desk" id="deskPage">
+      <div class="page-head" id="deskToggle" role="button" tabindex="0" aria-expanded="true">
+        <h2>📖 The Desk</h2>
+        <span class="chevron" id="deskChevron">▾</span>
+      </div>
       <p class="sub">Place a document here to shelve it</p>
 
-      <div class="dropzone" id="dropzone">
-        <svg viewBox="0 0 64 64" fill="none">
-          <path d="M32 6 L54 18 L54 46 L32 58 L10 46 L10 18 Z" stroke="#7a5a2f" stroke-width="2.5" fill="#f4e4c1"/>
-          <path d="M32 6 V30 M10 18 L32 30 L54 18" stroke="#7a5a2f" stroke-width="2.5"/>
-          <path d="M26 36 L38 36 M26 42 L38 42" stroke="#b99a58" stroke-width="2"/>
-        </svg>
-        <div class="cta">Drop a PDF, TXT, or MD here</div>
-        <div class="hint">or click to browse — one book on the desk at a time</div>
-        <input type="file" id="fileInput" accept=".pdf,.txt,.md" />
-      </div>
-
-      <div class="book-badge" id="bookBadge">
-        <div class="dot"></div>
-        <div>
-          <div style="font-family:'Baloo 2'; font-weight:600;" id="bookName">—</div>
-          <div style="font-size:.78rem; color:#5f6f5b;" id="bookMeta">—</div>
+      <div class="desk-body" id="deskBody">
+        <div class="dropzone" id="dropzone">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M32 6 L54 18 L54 46 L32 58 L10 46 L10 18 Z" stroke="#7a5a2f" stroke-width="2.5" fill="#f4e4c1"/>
+            <path d="M32 6 V30 M10 18 L32 30 L54 18" stroke="#7a5a2f" stroke-width="2.5"/>
+            <path d="M26 36 L38 36 M26 42 L38 42" stroke="#b99a58" stroke-width="2"/>
+          </svg>
+          <div class="cta">Drop a PDF, TXT, or MD here</div>
+          <div class="hint">or click to browse — one book on the desk at a time</div>
+          <input type="file" id="fileInput" accept=".pdf,.txt,.md" />
         </div>
+
+        <div class="book-badge" id="bookBadge">
+          <div class="dot"></div>
+          <div>
+            <div style="font-family:'Baloo 2'; font-weight:600;" id="bookName">—</div>
+            <div style="font-size:.78rem; color:#5f6f5b;" id="bookMeta">—</div>
+          </div>
+        </div>
+
+        <div class="stack" id="stack"></div>
       </div>
 
-      <div class="stack" id="stack"></div>
+      <div class="desk-collapsed-line" id="deskCollapsedLine">
+        <div class="dot"></div>
+        <div>📗 <span id="deskCollapsedName">—</span> is shelved — <span class="link">tap to reopen the desk</span></div>
+      </div>
     </div>
 
     <!-- RIGHT PAGE: chat -->
-    <div class="page">
-      <h2>💬 The Reading</h2>
-      <p class="sub">Questions answered strictly from the shelved document</p>
+    <div class="page page-chat" id="chatPage">
+      <div class="chat-head">
+        <h2>💬 The Reading</h2>
+        <p class="sub">Questions answered strictly from the shelved document</p>
+      </div>
 
       <div class="chat-log" id="chatLog">
         <div class="empty-state" id="emptyState">
@@ -345,13 +482,13 @@
           <div>Shelve a document first, then ask away.</div>
         </div>
       </div>
-
-      <form class="composer" id="composer" autocomplete="off">
-        <input type="text" id="questionInput" placeholder="Ask the book something…" disabled />
-        <button type="submit" id="askBtn" disabled>Ask</button>
-      </form>
     </div>
   </div>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <input type="text" id="questionInput" placeholder="Ask the book something…" disabled />
+    <button type="submit" id="askBtn" disabled>Ask</button>
+  </form>
 
   <footer>
     Talking to the API at <code id="apiBaseLabel"></code> — change <code>API_BASE</code> at the top of the script if your server runs elsewhere.
@@ -360,7 +497,7 @@
 
 <script>
 /* ---------------- config ---------------- */
-const API_BASE = "https://rag-model-2-lcn0.onrender.com";
+const API_BASE = "http://localhost:8000";
 document.getElementById('apiBaseLabel').textContent = API_BASE;
 
 /* ---------------- ambience: dust motes ---------------- */
@@ -415,6 +552,60 @@ const bookMeta = document.getElementById('bookMeta');
 const stack = document.getElementById('stack');
 const questionInput = document.getElementById('questionInput');
 const askBtn = document.getElementById('askBtn');
+const owlEl = document.querySelector('.owl');
+
+/* ---------------- desk collapse / expand ---------------- */
+const deskPage = document.getElementById('deskPage');
+const bookEl = document.querySelector('.book');
+const deskToggle = document.getElementById('deskToggle');
+const deskChevron = document.getElementById('deskChevron');
+const deskCollapsedLine = document.getElementById('deskCollapsedLine');
+const deskCollapsedName = document.getElementById('deskCollapsedName');
+const deskTab = document.getElementById('deskTab');
+const deskTabText = document.getElementById('deskTabText');
+let hasShelvedBook = false;
+let conversationStarted = false;
+
+function setDeskCollapsed(collapsed){
+  deskPage.classList.toggle('collapsed', collapsed);
+  bookEl.classList.toggle('desk-minimized', collapsed);
+  deskToggle.setAttribute('aria-expanded', String(!collapsed));
+  deskChevron.textContent = collapsed ? '▸' : '▾';
+  deskTab.classList.toggle('show', collapsed);
+}
+deskTab.addEventListener('click', ()=> setDeskCollapsed(false));
+deskTab.addEventListener('keydown', e=>{
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setDeskCollapsed(false); }
+});
+deskToggle.addEventListener('click', ()=> setDeskCollapsed(!deskPage.classList.contains('collapsed')));
+deskToggle.addEventListener('keydown', e=>{
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); deskToggle.click(); }
+});
+deskCollapsedLine.addEventListener('click', ()=> setDeskCollapsed(false));
+
+function bumpOwl(){
+  owlEl.classList.remove('excited');
+  void owlEl.offsetWidth; // restart animation
+  owlEl.classList.add('excited');
+}
+
+function sparkleBurst(anchorEl){
+  const chars = ['✦','✧','✨'];
+  for(let i=0;i<7;i++){
+    const s = document.createElement('span');
+    s.className = 'sparkle';
+    s.textContent = chars[Math.floor(Math.random()*chars.length)];
+    const angle = Math.random()*Math.PI*2;
+    const dist = 26 + Math.random()*24;
+    s.style.setProperty('--sx', (Math.cos(angle)*dist)+'px');
+    s.style.setProperty('--sy', (Math.sin(angle)*dist - 10)+'px');
+    s.style.left = (10 + Math.random()*20)+'px';
+    s.style.top = '10px';
+    s.style.animationDelay = (Math.random()*.15)+'s';
+    anchorEl.appendChild(s);
+    setTimeout(()=> s.remove(), 1000);
+  }
+}
 
 dropzone.addEventListener('click', ()=> fileInput.click());
 ['dragenter','dragover'].forEach(evt=>
@@ -451,12 +642,19 @@ async function handleUpload(file){
     bookBadge.classList.add('show');
     stack.innerHTML = '';
     makeSpines(stack, Math.min(12, Math.max(4, Math.round(data.chunks/6))), 34);
+    sparkleBurst(bookBadge);
+    bumpOwl();
+
+    hasShelvedBook = true;
+    deskCollapsedName.textContent = data.filename;
+    deskTabText.textContent = data.filename;
 
     questionInput.disabled = false;
     askBtn.disabled = false;
     dropzone.querySelector('.cta').textContent = "Drop another book to replace this one";
 
-    document.getElementById('emptyState').remove();
+    const empty = document.getElementById('emptyState');
+    if(empty) empty.remove();
     owlSay("shelved! ask away.", 4000);
   }catch(err){
     dropzone.querySelector('.cta').textContent = "Drop a PDF, TXT, or MD here";
@@ -480,12 +678,58 @@ function escapeHtml(s){
   const d = document.createElement('div'); d.textContent = s; return d.innerHTML;
 }
 
+function formatPoint(text){
+  // Turns **key term** into a highlighted <mark>, escaping everything else.
+  const parts = text.split(/\*\*(.+?)\*\*/g);
+  return parts
+    .map((part, i) => i % 2 === 1
+      ? '<mark class="hl">' + escapeHtml(part) + '</mark>'
+      : escapeHtml(part))
+    .join('');
+}
+
+function renderAnswer(el, text){
+  // Pull out bullet points the model formatted with "- " (or *, •, "1.") per line.
+  let points = text
+    .split(/\n+/)
+    .map(l => l.trim())
+    .filter(Boolean)
+    .map(l => l.replace(/^[-*•]\s+/, '').replace(/^\d+[.)]\s+/, '').trim())
+    .filter(Boolean);
+
+  // Fallback: if the model didn't bullet it (e.g. one long sentence), split into rough points.
+  if(points.length <= 1 && text.length > 140){
+    points = text.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map(s => s.trim()).filter(Boolean);
+  }
+  if(points.length === 0) points = [text];
+
+  el.innerHTML = '';
+  const ul = document.createElement('ul');
+  ul.className = 'answer-list';
+  el.appendChild(ul);
+
+  points.forEach((p, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = formatPoint(p);
+    li.style.animationDelay = (i * 0.14) + 's';
+    ul.appendChild(li);
+  });
+  chatLog.scrollTop = chatLog.scrollHeight;
+}
+
+const chatPage = document.getElementById('chatPage');
+
 composer.addEventListener('submit', async e=>{
   e.preventDefault();
   const q = questionInput.value.trim();
   if(!q) return;
   questionInput.value = '';
   askBtn.disabled = true;
+
+  if(!conversationStarted){
+    conversationStarted = true;
+    if(hasShelvedBook) setDeskCollapsed(true);
+  }
 
   const qDiv = document.createElement('div');
   qDiv.className = 'msg q';
@@ -518,8 +762,12 @@ composer.addEventListener('submit', async e=>{
       (data.sources && data.sources.length ? '<div class="sources">from page(s): '+data.sources.join(', ')+'</div>' : '');
     chatLog.appendChild(aDiv);
     chatLog.scrollTop = chatLog.scrollHeight;
-    typeInto(aDiv.querySelector('.bubble'), data.answer);
+    renderAnswer(aDiv.querySelector('.bubble'), data.answer);
     owlSay("found it in the pages", 4000);
+    bumpOwl();
+    chatPage.classList.remove('turning');
+    void chatPage.offsetWidth;
+    chatPage.classList.add('turning');
   }catch(err){
     thinking.remove();
     addSystemNote("Couldn't reach the shelf: " + err.message);
@@ -529,17 +777,7 @@ composer.addEventListener('submit', async e=>{
   }
 });
 
-function typeInto(el, text){
-  let i = 0;
-  const speed = Math.max(4, Math.min(14, 800/text.length));
-  const step = ()=>{
-    el.textContent = text.slice(0, i);
-    i += 2;
-    chatLog.scrollTop = chatLog.scrollHeight;
-    if(i <= text.length) requestAnimationFrame(()=> setTimeout(step, speed));
-  };
-  step();
-}
+
 </script>
 </body>
 </html>
