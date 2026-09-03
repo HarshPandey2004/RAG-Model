@@ -24,18 +24,6 @@ from langchain_core.prompts import ChatPromptTemplate
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI()
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-    "https://rag-model-final.vercel.app",
-    "https://rag-model-final-git-main-harsh30.vercel.app",
-],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 load_dotenv()
 
 UPLOAD_DIR = "uploads"
@@ -47,7 +35,10 @@ app = FastAPI(title="The Reading Room API")
 # Allow the static frontend (opened as a local file or served separately) to call this API.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://rag-model-final.vercel.app",
+        "https://rag-model-final-git-main-harsh30.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -152,3 +143,8 @@ async def ask_question(req: AskRequest):
 @app.get("/status")
 async def status():
     return {"has_document": state["retriever"] is not None, "filename": state["filename"]}
+
+
+@app.get("/")
+def read_root():
+    return {"status": "ok", "message": "Backend is running"}
